@@ -29,9 +29,8 @@ var chords = {
       },
     },
     chords: {
-      "?<>": { name: "yabai" },
       "?<>s": { name: "Space" },
-      "<>s([1-9])": {
+      "<>s(\\d+)": {
         name: "Space: Focus $1",
         "@input:yabai": ["FOCUS", "$1"],
       },
@@ -48,7 +47,7 @@ var chords = {
         "@input:yabai": ["FOCUS", "recent"],
       },
       "?<>m": { name: "Move Window to Space" },
-      "<>m([1-9])": {
+      "<>m(\\d+)": {
         name: "Move Window: Space $1",
         "@input:yabai": ["MOVE", "$1"],
       },
@@ -60,16 +59,16 @@ var chords = {
         name: "Move Window: Previous Space",
         "@input:yabai": ["MOVE", "prev"],
       },
-      "?<>f": { name: "Follow Window to Space" },
-      "<>f([1-9])": {
+      "?<>mf": { name: "Follow Window to Space" },
+      "<>mf(\\d+)": {
         name: "Follow Window: Space $1",
         "@input:yabai": ["FOLLOW", "$1"],
       },
-      "<>f]": {
+      "<>mf]": {
         name: "Follow Window: Next Space",
         "@input:yabai": ["FOLLOW", "next"],
       },
-      "<>f[": {
+      "<>mf[": {
         name: "Follow Window: Previous Space",
         "@input:yabai": ["FOLLOW", "prev"],
       },

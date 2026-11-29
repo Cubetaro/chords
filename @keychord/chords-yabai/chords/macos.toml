@@ -11,23 +11,22 @@ file = 'yabai.js'
 [placeholders]
 "<>" = { name = 'yabai prefix', default = 'y' }
 
-# The digit after `s`, `m` or `f` is yabai's 1-based mission-control index of the space,
-# captured as `$1` and passed to the handler, which runs `yabai -m` with it.
+# The number after `s`, `m` or `mf` is yabai's 1-based mission-control index of the space,
+# captured as `$1` and passed to the handler, which runs `yabai -m` with it. Chord can't tell
+# when a number is finished, so press Return after it.
 [chords]
-'?<>' = { name = 'yabai' }
-
 '?<>s' = { name = 'Space' }
-'<>s([1-9])' = { name = 'Space: Focus $1', '@input:yabai' = ['FOCUS', '$1'] }
+'<>s(\d+)' = { name = 'Space: Focus $1', '@input:yabai' = ['FOCUS', '$1'] }
 '<>s]' = { name = 'Space: Next', '@input:yabai' = ['FOCUS', 'next'] }
 '<>s[' = { name = 'Space: Previous', '@input:yabai' = ['FOCUS', 'prev'] }
 '<>sk' = { name = 'Space: Back (Last Used)', '@input:yabai' = ['FOCUS', 'recent'] }
 
 '?<>m' = { name = 'Move Window to Space' }
-'<>m([1-9])' = { name = 'Move Window: Space $1', '@input:yabai' = ['MOVE', '$1'] }
+'<>m(\d+)' = { name = 'Move Window: Space $1', '@input:yabai' = ['MOVE', '$1'] }
 '<>m]' = { name = 'Move Window: Next Space', '@input:yabai' = ['MOVE', 'next'] }
 '<>m[' = { name = 'Move Window: Previous Space', '@input:yabai' = ['MOVE', 'prev'] }
 
-'?<>f' = { name = 'Follow Window to Space' }
-'<>f([1-9])' = { name = 'Follow Window: Space $1', '@input:yabai' = ['FOLLOW', '$1'] }
-'<>f]' = { name = 'Follow Window: Next Space', '@input:yabai' = ['FOLLOW', 'next'] }
-'<>f[' = { name = 'Follow Window: Previous Space', '@input:yabai' = ['FOLLOW', 'prev'] }
+'?<>mf' = { name = 'Follow Window to Space' }
+'<>mf(\d+)' = { name = 'Follow Window: Space $1', '@input:yabai' = ['FOLLOW', '$1'] }
+'<>mf]' = { name = 'Follow Window: Next Space', '@input:yabai' = ['FOLLOW', 'next'] }
+'<>mf[' = { name = 'Follow Window: Previous Space', '@input:yabai' = ['FOLLOW', 'prev'] }

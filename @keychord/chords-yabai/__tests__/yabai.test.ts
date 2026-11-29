@@ -53,12 +53,13 @@ test("every chord sends a known action and a valid space to the handler", () => 
   }
 });
 
-test("typed digits reach the handler as the space number", () => {
+test("typed numbers reach the handler as the space number", () => {
   expect(inputFor(";ys3")).toEqual([FOCUS, "3"]);
   expect(inputFor(";ym7")).toEqual([MOVE, "7"]);
-  expect(inputFor(";yf1")).toEqual([FOLLOW, "1"]);
+  expect(inputFor(";ymf1")).toEqual([FOLLOW, "1"]);
+  expect(inputFor(";ys12")).toEqual([FOCUS, "12"]);
   expect(inputFor(";ys]")).toEqual([FOCUS, "next"]);
-  expect(() => inputFor(";ys0")).toThrow("No chord matches");
+  expect(() => inputFor(";ysx")).toThrow("No chord matches");
 });
 
 test("FOCUS focuses the space", async () => {
