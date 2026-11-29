@@ -1597,6 +1597,21 @@ importers:
         specifier: latest
         version: 1.4.4
 
+  '@keychord/chords-yabai':
+    devDependencies:
+      '@keychord/chordtest':
+        specifier: workspace:*
+        version: link:../chordtest
+      '@keychord/config':
+        specifier: 'catalog:'
+        version: 0.0.12(patch_hash=89b2877a29a2b736a8d488118fb480fa1e633a928f85962b30e55018395a66a8)
+      '@keychord/tsconfig':
+        specifier: 'catalog:'
+        version: 0.0.6
+      '@types/bun':
+        specifier: ^1.4.3
+        version: 1.4.4
+
   '@keychord/chords-youtube':
     devDependencies:
       '@keychord/chordtest':
