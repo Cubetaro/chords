@@ -1,8 +1,8 @@
 # @keychord/chords-yabai
 
 Global `;y` chords for the [yabai](https://github.com/asmvik/yabai) window manager on macOS.
-Type the space number after the chord, then press Return: `;ys3` focuses space 3, `;ym3` sends
-the focused window to space 3, and `;ymf3` sends it there and follows it. Return tells Chord the
+Type the space number after the chord, then press Return: `;ys3` focuses space 3, and `;ym3` sends
+the focused window to space 3. Return tells Chord the
 number is finished, so any space number works. Chords need `yabai` on
 your login shell's `PATH`; the handler also looks in Homebrew's `/opt/homebrew/bin` and
 `/usr/local/bin`.
@@ -19,8 +19,6 @@ Every chord starts with the same prefix, `;y` by default. To use another key, se
 | `;ys]` `;ys[` `;ysk` | `space --focus next` / `prev` / `recent` (the previously used space) |
 | `;ym<N>`             | `window --space <N>`                                                 |
 | `;ym]` `;ym[`        | `window --space next` / `prev`                                       |
-| `;ymf<N>`            | `window --space <N>`, then `space --focus <N>`                       |
-| `;ymf]` `;ymf[`      | the same for the next / previous space                               |
 
 Space digits are yabai's 1-based mission-control indexes, the numbers in
 `yabai -m query --spaces`. The chord key captures the number with a regex, `'<>s(\d+)'`, and

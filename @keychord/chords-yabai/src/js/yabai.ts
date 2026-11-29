@@ -5,8 +5,6 @@ export type YabaiCli = (args: string[]) => Promise<string>;
 export const FOCUS = "FOCUS";
 /** Sends the focused window to the space and stays on the current one. */
 export const MOVE = "MOVE";
-/** Sends the focused window to the space, then focuses that space. */
-export const FOLLOW = "FOLLOW";
 
 /** A 1-based mission-control index or one of yabai's relative space selectors. */
 export function parseSpace(space: string): string {
@@ -47,24 +45,13 @@ export function createYabaiCli(timeout = 5_000): YabaiCli {
 
 export default function buildYabaiHandler(cli: YabaiCli = createYabaiCli()) {
   return async function yabai(action: string, space: string): Promise<void> {
-    if (action !== FOCUS && action !== MOVE && action !== FOLLOW)
+    if (action !== FOCUS && action !== MOVE)
       throw new Error(`Unknown yabai action: ${String(action)}`);
     const target = parseSpace(space);
     if (action === FOCUS) {
       await cli(["space", "--focus", target]);
       return;
     }
-    if (action === MOVE) {
-      await cli(["window", "--space", target]);
-      return;
-    }
-    // Resolve a relative selector to an index first: after the move, `next` would be
-    // relative to the space the window left, which is still focused.
-    const index =
-      target === "next" || target === "prev"
-        ? String(JSON.parse(await cli(["query", "--spaces", "--space", target])).index)
-        : target;
-    await cli(["window", "--space", index]);
-    await cli(["space", "--focus", index]);
+    await cli(["window", "--space", target]);
   };
 }

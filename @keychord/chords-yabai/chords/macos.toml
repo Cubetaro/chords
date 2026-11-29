@@ -11,7 +11,7 @@ file = 'yabai.js'
 [placeholders]
 "<>" = { name = 'yabai prefix', default = 'y' }
 
-# The number after `s`, `m` or `mf` is yabai's 1-based mission-control index of the space,
+# The number after `s` or `m` is yabai's 1-based mission-control index of the space,
 # captured as `$1` and passed to the handler, which runs `yabai -m` with it. Chord can't tell
 # when a number is finished, so press Return after it. The overlay doesn't list regex chords, so
 # the `?<>s#`-style hints show the number entry inside each group.
@@ -28,9 +28,3 @@ file = 'yabai.js'
 '<>m(\d+)' = { name = 'Move Window: Space $1', '@input:yabai' = ['MOVE', '$1'] }
 '<>m]' = { name = 'Move Window: Next Space', '@input:yabai' = ['MOVE', 'next'] }
 '<>m[' = { name = 'Move Window: Previous Space', '@input:yabai' = ['MOVE', 'prev'] }
-
-'?<>mf' = { name = 'Follow Window to Space' }
-'?<>mf#' = { name = 'Follow Window: Space <number>, then Return' }
-'<>mf(\d+)' = { name = 'Follow Window: Space $1', '@input:yabai' = ['FOLLOW', '$1'] }
-'<>mf]' = { name = 'Follow Window: Next Space', '@input:yabai' = ['FOLLOW', 'next'] }
-'<>mf[' = { name = 'Follow Window: Previous Space', '@input:yabai' = ['FOLLOW', 'prev'] }

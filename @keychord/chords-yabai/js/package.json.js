@@ -61,20 +61,6 @@ var chords = {
         name: "Move Window: Previous Space",
         "@input:yabai": ["MOVE", "prev"],
       },
-      "?<>mf": { name: "Follow Window to Space" },
-      "?<>mf#": { name: "Follow Window: Space <number>, then Return" },
-      "<>mf(\\d+)": {
-        name: "Follow Window: Space $1",
-        "@input:yabai": ["FOLLOW", "$1"],
-      },
-      "<>mf]": {
-        name: "Follow Window: Next Space",
-        "@input:yabai": ["FOLLOW", "next"],
-      },
-      "<>mf[": {
-        name: "Follow Window: Previous Space",
-        "@input:yabai": ["FOLLOW", "prev"],
-      },
     },
   },
 };
